@@ -16,9 +16,21 @@ It takes around 10 minutes to fill in.
 
 If you type the wrong address, don’t worry. You can change it at any time using the **Edit** button at the top.
 
+## Why I made it
+
+After a really interesting content audit we did at Parkinson's UK recently (and stumbling on Louise de Sadeleer's marketer/github advice after some late-night doomscrolling on Insta), I've been feeling motivated to build something useful.
+
+So I’ve created a quick tool for non-techy people to check how helpful a single webpage might be on their website. It helps you check whether the page works for the people reading it, and whether search engines and AI tools can find and use it. And you get a score at the end, so you can measure it against other pages in your audit.
+
+It still needs your expertise and guidance - you're the subject matter expert, after all - but it's a step in the right direction for those who don't know where to start.
+
+And it's totally free.
+
 ![The webpage audit scorecard. It asks: Does this page work? A results card shows a Part 1 score of 9 out of 12, with each check marked Yes, Somewhat or No.](social-preview.png)
 
-## Long read: what the scorecard checks
+## AI summary: what the scorecard checks
+
+Please note, this next section has been written by AI, not me. You might find it useful if you need a more in-depth explanation of the tool, but it's not my voice.
 
 ### Part 1: Is the page helpful for users?
 
