@@ -26,7 +26,7 @@ It still needs your expertise and guidance - you're the subject matter expert, a
 
 And it's totally free.
 
-![The webpage audit scorecard. It asks: Does this page work? A results card shows a Part 1 score of 9 out of 12, with each check marked Yes, Somewhat or No.](social-preview.png)
+![The webpage audit scorecard. It asks: Does this page work? A results card shows a Part 1 score of 9 out of 12 in blue pencil tally marks, with each check marked Yes, Somewhat or No.](social-preview.png)
 
 ## AI summary: what the scorecard checks
 
