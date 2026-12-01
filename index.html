@@ -98,11 +98,13 @@ a { color: var(--pencil); }
   background: var(--line-strong); opacity: 0; transition: opacity var(--fast) var(--ease);
 }
 .chrome.scrolled::after { opacity: 1; }
-.chrome-in {
+.sitehead-in, .chrome-in {
   max-width: 664px; margin: 0 auto;
   padding: 12px max(24px, env(safe-area-inset-right, 0px)) 12px max(24px, env(safe-area-inset-left, 0px));
   display: flex; flex-direction: column; gap: 12px;
 }
+/* nothing to pin on the start and end screens */
+.chrome:has(#urlbar[hidden]):has(#progress[hidden]) { display: none; }
 .wrap {
   max-width: 664px; margin: 0 auto;
   padding: 32px max(24px, env(safe-area-inset-right, 0px)) 0 max(24px, env(safe-area-inset-left, 0px));
@@ -242,6 +244,8 @@ input[type="date"] { height: 48px; }
 
 /* ---------- Buttons ---------- */
 .nav { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; padding-top: 4px; }
+.nav > span:empty { flex: 1 1 auto; }
+@media (max-width: 520px) { .nav > span:empty { display: none; } }
 .btn {
   font: inherit; font-size: 15px; font-weight: 500;
   border: 0; border-radius: var(--r-btn); height: 44px; padding: 0 20px; cursor: pointer;
@@ -406,15 +410,17 @@ input[aria-invalid="true"]:focus-visible { border-color: var(--bad-fg); box-shad
 }
 </style>
 
-<header class="chrome" id="chrome"><div class="chrome-in">
-  <div class="topbar"><div class="toprow"><div class="top">Webpage audit scorecard, by <a href="https://github.com/AshJCurtis" target="_blank" rel="noopener" aria-label="Ash Curtis on GitHub (opens in a new tab)">Ash Curtis</a></div>
+<header class="sitehead"><div class="sitehead-in">
+  <div class="toprow"><div class="top">Webpage audit scorecard, by <a href="https://github.com/AshJCurtis" target="_blank" rel="noopener" aria-label="Ash Curtis on GitHub (opens in a new tab)">Ash Curtis</a></div>
   <button type="button" class="themebtn" id="themeBtn" aria-pressed="false">Dark mode</button></div>
-  <div class="urlbar" id="urlbar" hidden></div></div>
+</div></header>
+<div class="chrome" id="chrome"><div class="chrome-in">
+  <div class="urlbar" id="urlbar" hidden></div>
   <div class="progress" id="progress" hidden>
     <div class="track"><i id="fill"></i></div>
     <div class="plabel" id="plabel"></div>
   </div>
-</div></header>
+</div></div>
 <div class="wrap">
   <main class="screen" id="screen" tabindex="-1"></main>
 </div>
@@ -1305,7 +1311,7 @@ input[aria-invalid="true"]:focus-visible { border-color: var(--bad-fg); box-shad
   (function () {
     var chrome = document.getElementById('chrome');
     if (!chrome) return;
-    function edge() { chrome.classList.toggle('scrolled', window.scrollY > 4); }
+    function edge() { chrome.classList.toggle('scrolled', window.scrollY > 0 && chrome.getBoundingClientRect().top <= 0); }
     window.addEventListener('scroll', edge, { passive: true });
     edge();
     // keep focused fields clear of the pinned header
